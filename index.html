@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS-Inspektor - Das Box-Model verstehen</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1 class="app-title">
+                <span class="icon">🔍</span>
+                CSS-Inspektor
+            </h1>
+            <p class="app-subtitle">Level 1: Das CSS Box-Model verstehen</p>
+        </div>
+        <nav class="level-nav">
+            <button class="level-btn active" data-level="1">
+                <span class="level-number">1</span>
+                <span class="level-name">Box-Model</span>
+            </button>
+            <button class="level-btn locked disabled" data-level="2" disabled>
+                <span class="level-number">2</span>
+                <span class="level-name">Flexbox Basics</span>
+                <span class="lock-icon">🔒</span>
+            </button>
+            <button class="level-btn locked disabled" data-level="3" disabled>
+                <span class="level-number">3</span>
+                <span class="level-name">Flexbox Advanced</span>
+                <span class="lock-icon">🔒</span>
+            </button>
+            <button class="level-btn locked disabled" data-level="4" disabled>
+                <span class="level-number">4</span>
+                <span class="level-name">Code-Transfer</span>
+                <span class="lock-icon">🔒</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content: Neues Layout -->
+    <main class="main-layout">
+        <!-- Linke Spalte: Ziel + Aufgabe + Aktionen + Hinweise -->
+        <section class="pane target-pane">
+            <div class="pane-header">
+                <h2>🎯 Ziel</h2>
+            </div>
+            <div class="pane-content">
+                <!-- Ziel Button Preview -->
+                <div class="target-preview" id="targetPreview">
+                    <!-- Target wird dynamisch generiert -->
+                </div>
+
+                <!-- Aufgabe -->
+                <div class="task-section">
+                    <div class="task-header">
+                        <h3>📋 Aufgabe <span id="challengeNumber">1/5</span></h3>
+                    </div>
+                    <p class="task-description" id="challengeText">
+                        <!-- Challenge Text wird dynamisch gesetzt -->
+                    </p>
+                    <div class="task-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-text" id="progressText">0% abgeschlossen</span>
+                    </div>
+
+                    <!-- Aktionen -->
+                    <div class="action-buttons">
+                        <button class="btn-back" id="prevChallengeBtn">← Zurück</button>
+                        <button class="btn-check" id="checkSolutionBtn">✓ Prüfen</button>
+                        <button class="btn-skip" id="skipChallengeBtn">Weiter →</button>
+                    </div>
+                    <button class="btn-hint-full" id="hintBtn">💡 Hinweis anzeigen</button>
+
+                    <!-- Hinweise -->
+                    <div class="hints-section" id="taskHints">
+                        <!-- Hinweise werden dynamisch generiert -->
+                    </div>
+
+                    <!-- Feedback -->
+                    <div class="feedback-section hidden" id="feedbackSection">
+                        <div class="feedback-content" id="feedbackContent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mittlere Spalte: Dein Button + Code -->
+        <section class="pane workshop-pane">
+            <div class="pane-header">
+                <h2>🔧 Dein Button</h2>
+            </div>
+            <div class="pane-content">
+                <!-- Live Button Preview - Groß -->
+                <div class="live-preview" id="livePreview">
+                    <!-- Live-Element wird dynamisch generiert -->
+                </div>
+
+                <!-- Code Sektion: HTML + CSS -->
+                <div class="code-section">
+                    <div class="code-tabs">
+                        <div class="code-panel">
+                            <div class="code-header">
+                                <span>🏷️ HTML</span>
+                            </div>
+                            <pre class="code-display html-code"><code>&lt;button class="btn"&gt;Klick mich&lt;/button&gt;</code></pre>
+                        </div>
+                        <div class="code-panel">
+                            <div class="code-header">
+                                <span>🎨 CSS</span>
+                                <button class="copy-btn" id="copyCodeBtn" title="Code kopieren">📋</button>
+                            </div>
+                            <pre class="code-display css-code" id="codeDisplay"><code></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box-Model Visualisierung - Einfach und klar -->
+                <div class="box-model-visual">
+                    <div class="box-model-title">Box-Model</div>
+                    <div class="box-model-container">
+                        <div class="bm-layer bm-margin">
+                            <span class="bm-label">margin</span>
+                            <span class="bm-value" id="bmMarginVal">0</span>
+                            <div class="bm-layer bm-border">
+                                <span class="bm-label">border</span>
+                                <span class="bm-value" id="bmBorderVal">0</span>
+                                <div class="bm-layer bm-padding">
+                                    <span class="bm-label">padding</span>
+                                    <span class="bm-value" id="bmPaddingVal">10</span>
+                                    <div class="bm-layer bm-content">
+                                        <span class="bm-content-label">content</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rechte Spalte: Steuerung + Hinweise -->
+        <section class="pane inspector-pane">
+            <div class="pane-header">
+                <h2>🎛️ Steuerung</h2>
+            </div>
+            <div class="pane-content">
+                <!-- Box-Model Controls -->
+                <div class="controls-section" id="boxModelControls">
+                    <!-- Padding Control -->
+                    <div class="control-group" data-property="padding">
+                        <div class="control-header">
+                            <label class="control-label">
+                                <span class="property-dot padding-color"></span>
+                                padding
+                            </label>
+                            <span class="control-hint">Innenabstand</span>
+                        </div>
+                        <div class="slider-row">
+                            <input type="range" class="slider padding-slider" id="paddingSlider" min="0" max="60" value="10">
+                            <output class="slider-value" id="paddingValue">10px</output>
+                        </div>
+                    </div>
+
+                    <!-- Margin Control -->
+                    <div class="control-group" data-property="margin">
+                        <div class="control-header">
+                            <label class="control-label">
+                                <span class="property-dot margin-color"></span>
+                                margin
+                            </label>
+                            <span class="control-hint">Außenabstand</span>
+                        </div>
+                        <div class="slider-row">
+                            <input type="range" class="slider margin-slider" id="marginSlider" min="0" max="60" value="0">
+                            <output class="slider-value" id="marginValue">0px</output>
+                        </div>
+                    </div>
+
+                    <!-- Border Control -->
+                    <div class="control-group" data-property="border">
+                        <div class="control-header">
+                            <label class="control-label">
+                                <span class="property-dot border-color"></span>
+                                border-width
+                            </label>
+                            <span class="control-hint">Rahmenbreite</span>
+                        </div>
+                        <div class="slider-row">
+                            <input type="range" class="slider border-slider" id="borderSlider" min="0" max="10" value="0">
+                            <output class="slider-value" id="borderValue">0px</output>
+                        </div>
+                    </div>
+
+                    <!-- Border Radius Control -->
+                    <div class="control-group" data-property="border-radius">
+                        <div class="control-header">
+                            <label class="control-label">
+                                <span class="property-dot radius-color"></span>
+                                border-radius
+                            </label>
+                            <span class="control-hint">Eckenrundung</span>
+                        </div>
+                        <div class="slider-row">
+                            <input type="range" class="slider" id="radiusSlider" min="0" max="30" value="0">
+                            <output class="slider-value" id="radiusValue">0px</output>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Hidden elements for other levels -->
+    <div class="hidden" id="flexboxBasicsControls"></div>
+    <div class="hidden" id="flexboxAdvancedControls"></div>
+    <div class="hidden" id="codeTransferControls"></div>
+
+    <!-- Success Modal -->
+    <div class="modal hidden" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">🎉</div>
+            <h2>Richtig!</h2>
+            <p id="successMessage">Du hast die Aufgabe erfolgreich gelöst!</p>
+            <div class="modal-actions">
+                <button class="modal-btn primary" id="nextChallengeBtn">Nächste Aufgabe →</button>
+                <button class="modal-btn secondary" id="replayBtn">Nochmal üben</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Complete Modal -->
+    <div class="modal hidden" id="levelCompleteModal">
+        <div class="modal-content">
+            <div class="modal-icon">🏆</div>
+            <h2>Level 1 abgeschlossen!</h2>
+            <p id="levelCompleteMessage">Du verstehst jetzt das CSS Box-Model!</p>
+            <div class="level-stats">
+                <div class="stat">
+                    <span class="stat-value" id="completedChallenges">5</span>
+                    <span class="stat-label">Aufgaben gelöst</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="attemptCount">8</span>
+                    <span class="stat-label">Versuche</span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn primary" id="nextLevelBtn">Level 2 freischalten →</button>
+                <button class="modal-btn secondary" id="reviewLevelBtn">Nochmal üben</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
